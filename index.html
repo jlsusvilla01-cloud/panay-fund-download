@@ -108,7 +108,7 @@ section{padding-block:80px}
 .pain p{color:var(--muted);font-size:14.5px}
 .pain .fix{color:var(--ink);font-size:14px;border-top:1px dashed var(--line);padding-top:10px}
 .pain .fix b{color:var(--ok)}
-.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:16px}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
 .mod{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .mod h3{font-size:18.5px}
 .mod p{color:var(--muted);font-size:14.5px}
@@ -230,6 +230,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 html{scroll-snap-type:y proximity;scroll-padding-top:62px}
 [data-slide]{min-height:calc(100vh - 62px);scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center}
 .hero[data-slide]{position:relative}
+[data-slide]>.wrap{width:100%}
 .nav-links{margin-left:0}
 .slide-count{display:inline-block;margin-left:auto;font:500 13px/1 var(--font-mono);letter-spacing:.08em;color:var(--muted)}
 .slide-count b{color:var(--accent);font-weight:500}
@@ -250,7 +251,7 @@ html{scroll-snap-type:y proximity;scroll-padding-top:62px}
 <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--accent)"/><path d="M11 24V8h6a5 5 0 0 1 0 10h-6" fill="none" stroke="var(--accent-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 12.5h15M8 15.5h15" stroke="var(--accent-ink)" stroke-width="1.8" stroke-linecap="round"/></svg>
 Pondo
 </a>
-<span class="slide-count" aria-hidden="true"><b>01</b> / 13</span>
+<span class="slide-count" aria-hidden="true"><b>01</b> / 12</span>
 <nav class="nav-links" aria-label="Page sections">
 <a href="#features">Features</a>
 <a href="#try">Try it</a>
@@ -270,7 +271,7 @@ Pondo
 <div>
 <p class="eyebrow">Made in Iloilo, for Philippine lenders</p>
 <h1 style="margin-top:14px">Every peso you lend, tracked until it <em>comes home</em>.</h1>
-<p class="lede">Pondo keeps your borrowers, loan schedules, payments, receipts and penalties in one place. It reminds borrowers before they're late, tells you who to collect from today, and shows how much each loan really earns. Your loan officers work from their phones. Your accountant gets clean records.</p>
+<p class="lede">Loans, payments, receipts and reminders in one place. Know who to collect from today and what each loan earns.</p>
 <div class="ctas"><a class="btn pri" href="#demo">Book a demo</a><a class="btn" href="#try">Try it now</a></div>
 <div class="proof"><span>Email and text reminders</span><span>Receipts in one tap</span><span>Desktop app and phone</span></div>
 </div>
@@ -285,34 +286,34 @@ Pondo
 </div>
 <section data-slide="Pain points">
 <div class="wrap">
-<div class="sh"><p class="eyebrow">Sound familiar?</p><h2>The questions every lender asks before lunch</h2><p>Most small lenders still run on a notebook, a spreadsheet and a group chat. Pondo answers these before anyone has to scroll through Messenger.</p></div>
+<div class="sh"><p class="eyebrow">Sound familiar?</p><h2>The questions every lender asks before lunch</h2></div>
 <div class="pains">
-<div class="pain"><q>Sin-o pa ang wala kabayad subong?</q><span class="tr">Who still hasn't paid today?</span><p>The list lives in one person's notebook. When they're out, nobody knows who to call.</p><p class="fix"><b>With Pondo:</b> the dashboard shows who is due today, who is in the grace period and who is past due, with amounts.</p></div>
-<div class="pain"><q>Magkano pa ang balance ko?</q><span class="tr">How much do I still owe?</span><p>Borrowers message for their balance. Someone adds up payments by hand, and the answer changes depending on who you ask.</p><p class="fix"><b>With Pondo:</b> every loan has a schedule with each installment marked paid, partly paid or late. The balance is always the same number.</p></div>
-<div class="pain"><q>May resibo ba 'yung bayad?</q><span class="tr">Is there a receipt for that payment?</span><p>Cash goes into a drawer, GCash screenshots stay on a phone, and nobody can prove what was collected last month.</p><p class="fix"><b>With Pondo:</b> each payment is recorded the same day with its reference or screenshot, and a receipt is sent to the borrower.</p></div>
-<div class="pain"><q>Kumikita ba talaga tayo?</q><span class="tr">Are we actually making money?</span><p>Interest, processing fees, penalties and expenses are scattered, so profit is a guess.</p><p class="fix"><b>With Pondo:</b> profit per loan, profit earned so far and net profit after expenses, sorted by what earns the most.</p></div>
+<div class="pain"><q>Sin-o pa ang wala kabayad subong?</q><span class="tr">Who still hasn't paid today?</span><p class="fix"><b>Pondo:</b> today's list, with amounts.</p></div>
+<div class="pain"><q>Magkano pa ang balance ko?</q><span class="tr">How much do I still owe?</span><p class="fix"><b>Pondo:</b> one balance, always the same.</p></div>
+<div class="pain"><q>May resibo ba 'yung bayad?</q><span class="tr">Is there a receipt for that payment?</span><p class="fix"><b>Pondo:</b> a receipt for every payment.</p></div>
+<div class="pain"><q>Kumikita ba talaga tayo?</q><span class="tr">Are we actually making money?</span><p class="fix"><b>Pondo:</b> profit per loan, net of expenses.</p></div>
 </div>
 </div>
 </section>
 <section class="band" id="features" data-slide="Features">
 <div class="wrap">
-<div class="sh"><p class="eyebrow">What's inside</p><h2>Everything between releasing the cash and the last installment</h2><p>Built around how Philippine lenders actually work: monthly, semi-monthly or salary-deduction schedules, cash and GCash collections, grace periods, and a loan officer who is out in the field.</p></div>
+<div class="sh"><p class="eyebrow">What's inside</p><h2>From cash release to last installment</h2></div>
 <div class="mods">
-<div class="mod"><div class="glyph"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="2" width="16" height="18" rx="2"/><path d="M7 7h8M7 11h8M7 15h4"/></g></svg></div><h3>Loan accounts and schedules</h3><p>Principal, processing fee, cash released, interest and term, with a dated schedule for every installment. Restructured loans keep their history.</p><span class="tag">Flat or custom schedules</span></div>
-<div class="mod"><div class="glyph"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="5" width="18" height="12" rx="2"/><path d="M2 9h18M6 13h3"/></g></svg></div><h3>Payments and receipts</h3><p>Record cash, GCash or bank payments with a reference number or screenshot. Pondo issues a payment acknowledgment to send as a picture or PDF.</p><span class="tag">Same-day rule built in</span></div>
-<div class="mod"><div class="glyph"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"><path d="M4 4h14v14H4z"/><path d="M4 8h14M8 2v4M14 2v4"/></g><rect x="11" y="11" width="4" height="4" rx="1" fill="var(--accent)"/></svg></div><h3>Collections calendar</h3><p>A month view of every due date, colored by status. Save the month as one picture to post in your team's group chat.</p><span class="tag">Due today · Grace · Past due</span></div>
-<div class="mod"><div class="glyph"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 1-11.6 7.1L3 19.5l1.4-4.9A8 8 0 1 1 20 11z"/><path d="M8 10h6M8 13h4"/></g></svg></div><h3>Automatic reminders</h3><p>Every morning Pondo emails borrowers 3 days before, on the due date, and 4 and 8 days after if unpaid. Text reminders go out from your phone or automatically.</p><span class="tag">Email · SMS</span></div>
-<div class="mod"><div class="glyph"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="12" r="8"/><path d="M11 7v5l3 2M8 2h6"/></g></svg></div><h3>Grace periods and penalties</h3><p>Set a grace period and a late fee, flat or tiered by days late. Every charge or waiver is recorded with who approved it.</p><span class="tag">Charge or waive, with a log</span></div>
-<div class="mod"><div class="glyph"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"><path d="M3 18 8 11l4 3 7-9"/><path d="M3 3v15h16"/></g></svg></div><h3>Profit per loan</h3><p>What each loan earns if paid in full, what it has earned so far, and net profit after expenses. Sort by highest profit, return or longest term.</p><span class="tag">Net of expenses</span></div>
-<div class="mod"><div class="glyph"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h8l4 4v14H5z"/><path d="m8 13 2 2 4-4"/></g></svg></div><h3>Borrower records</h3><p>Contact details, home address, signed contract, and whether a valid ID was checked. New loans are blocked until the ID is verified.</p><span class="tag">No ID, no new loan</span></div>
-<div class="mod"><div class="glyph"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M11 7v4M11 14.5v.5"/></g></svg></div><h3>Reconciliation</h3><p>Pondo flags missing release dates, unverified cash releases, duplicate payments and balances that don't add up, so they get fixed instead of forgotten.</p><span class="tag">Review items · Data gaps</span></div>
-<div class="mod"><div class="glyph"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="10" width="12" height="9" rx="2"/><path d="M8 10V7a3 3 0 0 1 6 0v3"/></g></svg></div><h3>Team access and audit log</h3><p>Each loan officer has their own login and sees only their borrowers. The owner area is locked with a passcode, and every change is logged.</p><span class="tag">Owner · Manager · Officer</span></div>
+<div class="mod"><div class="glyph"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="2" width="16" height="18" rx="2"/><path d="M7 7h8M7 11h8M7 15h4"/></g></svg></div><h3>Loan schedules</h3><span class="tag">Every installment, dated</span></div>
+<div class="mod"><div class="glyph"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="5" width="18" height="12" rx="2"/><path d="M2 9h18M6 13h3"/></g></svg></div><h3>Payments and receipts</h3><span class="tag">Cash · GCash · Bank</span></div>
+<div class="mod"><div class="glyph"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"><path d="M4 4h14v14H4z"/><path d="M4 8h14M8 2v4M14 2v4"/></g><rect x="11" y="11" width="4" height="4" rx="1" fill="var(--accent)"/></svg></div><h3>Collections calendar</h3><span class="tag">Due · Grace · Past due</span></div>
+<div class="mod"><div class="glyph"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 1-11.6 7.1L3 19.5l1.4-4.9A8 8 0 1 1 20 11z"/><path d="M8 10h6M8 13h4"/></g></svg></div><h3>Automatic reminders</h3><span class="tag">Email · SMS</span></div>
+<div class="mod"><div class="glyph"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="12" r="8"/><path d="M11 7v5l3 2M8 2h6"/></g></svg></div><h3>Penalties and waivers</h3><span class="tag">Logged and approved</span></div>
+<div class="mod"><div class="glyph"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"><path d="M3 18 8 11l4 3 7-9"/><path d="M3 3v15h16"/></g></svg></div><h3>Profit per loan</h3><span class="tag">Net of expenses</span></div>
+<div class="mod"><div class="glyph"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h8l4 4v14H5z"/><path d="m8 13 2 2 4-4"/></g></svg></div><h3>Borrower records</h3><span class="tag">No ID, no new loan</span></div>
+<div class="mod"><div class="glyph"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M11 7v4M11 14.5v.5"/></g></svg></div><h3>Error checks</h3><span class="tag">Duplicates · Gaps</span></div>
+<div class="mod"><div class="glyph"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="10" width="12" height="9" rx="2"/><path d="M8 10V7a3 3 0 0 1 6 0v3"/></g></svg></div><h3>Team logins</h3><span class="tag">Owner · Officer · Audit log</span></div>
 </div>
 </div>
 </section>
 <section id="try" data-slide="Try it">
 <div class="wrap">
-<div class="sh"><p class="eyebrow">Try it here</p><h2>Run a lender's morning in 30 seconds</h2><p>This is a small working copy with sample borrowers. Record a payment, then run the morning reminders. Nothing you do here is saved or sent.</p></div>
+<div class="sh"><p class="eyebrow">Try it here</p><h2>Run a lender's morning in 30 seconds</h2><p>Sample data. Nothing is saved or sent.</p></div>
 <div class="trybox">
 <div class="try-top">
 <div class="try-stats" id="try-stats"></div>
@@ -338,95 +339,77 @@ Pondo
 <p class="note">Sample data. This acknowledges payment received. It is not an official BIR receipt.</p>
 </div>
 <div>
-<div class="sh" style="margin-bottom:24px"><p class="eyebrow">The daily rule</p><h2>Three steps for every payment, checked by the system</h2><p>Lost receipts and late entries are where money goes missing. Pondo turns good habits into a checklist on the dashboard.</p></div>
+<div class="sh" style="margin-bottom:24px"><p class="eyebrow">The daily rule</p><h2>Every payment, three steps</h2></div>
 <div class="checks">
-<div><span>1</span><div><b>Record it the same day</b><p>Payments entered days later are flagged, so the owner knows which ones to double-check.</p></div></div>
-<div><span>2</span><div><b>Attach the reference or screenshot</b><p>GCash and bank payments need a reference number or a picture before they count.</p></div></div>
-<div><span>3</span><div><b>Send the receipt to the borrower</b><p>One tap makes the receipt. The officer marks it sent, and unsent receipts stay on the to-do list.</p></div></div>
+<div><span>1</span><div><b>Record it the same day</b></div></div>
+<div><span>2</span><div><b>Attach the reference or screenshot</b></div></div>
+<div><span>3</span><div><b>Send the receipt</b></div></div>
 </div>
 </div>
 </div>
 </section>
 <section class="band" id="who" data-slide="Who it's for">
 <div class="wrap">
-<div class="sh"><p class="eyebrow">Who it's for</p><h2>One record, the right view for each person</h2><p>Owners see everything. Loan officers see their own borrowers. Accountants get exports and a full history without touching the live records.</p></div>
+<div class="sh"><p class="eyebrow">Who it's for</p><h2>One record, the right view for each person</h2></div>
 <div class="portals">
-<div class="portal dark"><p class="eyebrow">Lending companies and private lenders</p><h3>Run the whole book from one screen</h3><ul><li>Collections today, this week and past due</li><li>Profit per loan and net profit</li><li>Penalties charged or waived, with approval</li><li>Passcode-locked owner area</li></ul></div>
-<div class="portal"><p class="eyebrow">Rural banks and cooperatives</p><h3>A collections desk beside your core system</h3><ul><li>Field officers work from their phones</li><li>Daily reminder emails and text lists</li><li>Branch-by-branch officer access</li><li>Export payments to your core banking or accounting system</li></ul></div>
-<div class="portal"><p class="eyebrow">Accountants and auditors</p><h3>Records you can actually check</h3><ul><li>Every payment with its reference or screenshot</li><li>Audit log of every edit, void and waiver</li><li>CSV exports of loans, payments and expenses</li><li>Review items for anything that doesn't reconcile</li></ul></div>
+<div class="portal dark"><p class="eyebrow">Lenders</p><h3>The whole book on one screen</h3><ul><li>Collections today</li><li>Profit per loan</li><li>Locked owner area</li></ul></div>
+<div class="portal"><p class="eyebrow">Rural banks and co-ops</p><h3>A collections desk for the field</h3><ul><li>Officers on phones</li><li>Daily reminders</li><li>Exports to your core system</li></ul></div>
+<div class="portal"><p class="eyebrow">Accountants</p><h3>Records you can check</h3><ul><li>Proof for every payment</li><li>Full audit log</li><li>CSV exports</li></ul></div>
 </div>
 </div>
 </section>
 <section id="compliance" data-slide="Compliance">
 <div class="wrap">
-<div class="sh"><p class="eyebrow">Built for Philippine rules</p><h2>The paperwork habits regulators expect, built into daily work</h2></div>
+<div class="sh"><p class="eyebrow">Built for Philippine rules</p><h2>Ready when regulators ask</h2></div>
 <div class="law">
-<div><b>RA 9474 · SEC</b><h3>Lending Company Regulation Act</h3><p>Keep complete loan and payment records per borrower, with dates, amounts and who recorded them, ready when the SEC asks.</p></div>
-<div><b>RA 3765</b><h3>Truth in Lending Act</h3><p>Every loan shows the cash released, fees deducted, total finance charge and the full schedule, so borrowers see the true cost before they sign.</p></div>
-<div><b>RA 10173</b><h3>Data Privacy Act</h3><p>Officers see only their own borrowers. Pondo records that an ID was checked, never the ID number. Every change is logged.</p></div>
-<div><b>BIR</b><h3>Clean books for your accountant</h3><p>Receipts are labeled payment acknowledgments, not official receipts. Collections and expenses export cleanly for bookkeeping and filing.</p></div>
+<div><b>RA 9474 · SEC</b><h3>Lending Company Act</h3><p>Complete records per borrower.</p></div>
+<div><b>RA 3765</b><h3>Truth in Lending</h3><p>True cost shown before signing.</p></div>
+<div><b>RA 10173</b><h3>Data Privacy</h3><p>No ID numbers stored.</p></div>
+<div><b>BIR</b><h3>Clean books</h3><p>Exports for your accountant.</p></div>
 </div>
-<p class="disclaim">Pondo helps you keep records and compute. It does not replace advice from your lawyer, compliance officer or accountant, and it is not a substitute for a bank's core banking system.</p>
-</div>
-</section>
-<section class="band" data-slide="Compare">
-<div class="wrap">
-<div class="sh"><p class="eyebrow">Compared with the usual options</p><h2>Made for lenders with 20 to 2,000 active loans</h2></div>
-<div class="cmp-wrap"><table class="cmp">
-<thead><tr><th></th><th>Notebook, Excel and group chats</th><th>Generic accounting software</th><th>Core banking system</th><th class="us">Pondo</th></tr></thead>
-<tbody>
-<tr><td>Who to collect from today</td><td><span class="n">Manual</span>, if someone remembers</td><td><span class="n">No</span>, not built for loans</td><td><span class="y">Yes</span></td><td class="us"><span class="y">Yes</span>, on the dashboard and calendar</td></tr>
-<tr><td>Reminders to borrowers</td><td><span class="n">Manual</span> messages</td><td><span class="n">No</span></td><td><span class="m">Often an add-on</span></td><td class="us"><span class="y">Daily email</span> and text lists</td></tr>
-<tr><td>Profit per loan</td><td><span class="m">With formulas</span></td><td><span class="m">Totals only</span></td><td><span class="y">Yes</span></td><td class="us"><span class="y">Yes</span>, sorted and net of expenses</td></tr>
-<tr><td>Field officers on phones</td><td><span class="n">No</span></td><td><span class="n">No</span></td><td><span class="m">Sometimes</span></td><td class="us"><span class="y">Yes</span>, with their own logins</td></tr>
-<tr><td>Time to go live</td><td>Already there</td><td>Weeks</td><td>6 to 12 months</td><td class="us">About 1 to 2 weeks</td></tr>
-<tr><td>Cost</td><td>Free, until money goes missing</td><td>Monthly fee</td><td>Large license and setup</td><td class="us">Small monthly fee</td></tr>
-</tbody>
-</table></div>
+<p class="disclaim">A record-keeping tool, not legal or tax advice.</p>
 </div>
 </section>
-<section id="pricing" data-slide="Pricing">
+<section id="pricing" class="band" data-slide="Pricing">
 <div class="wrap">
-<div class="sh"><p class="eyebrow">Pricing</p><h2>Monthly subscription, no license to buy</h2><p>Prices are in pesos and exclude VAT. Every plan includes hosting, daily backups, updates and support in English, Tagalog and Hiligaynon.</p></div>
+<div class="sh"><p class="eyebrow">Pricing</p><h2>Simple monthly plans</h2><p>Hosting, backups and support included.</p></div>
 <div class="prices">
-<div class="price"><h3>Solo</h3><p style="color:var(--muted)">One owner, moving off the notebook.</p><div class="amt">₱999<small> / month</small></div>
-<ul><li>Up to 50 active loans</li><li>1 owner and 1 loan officer</li><li>Schedules, payments and receipts</li><li>Daily email reminders</li><li>Collections calendar</li></ul><a class="btn" href="#demo">Book a demo</a></div>
-<div class="price hi"><h3>Lending company</h3><p style="color:var(--muted)">A growing book and a field team.</p><div class="amt">₱2,999<small> / month</small></div>
-<ul><li>Up to 500 active loans</li><li>Up to 10 loan officers</li><li>Automatic text reminders (SMS at cost)</li><li>Profit per loan and net profit</li><li>Desktop app for Windows and phone access</li><li>Reconciliation and audit log</li></ul><a class="btn pri" href="#demo">Book a demo</a></div>
-<div class="price"><h3>Rural bank and cooperative</h3><p style="color:var(--muted)">Several branches and more officers.</p><div class="amt">From ₱9,999<small> / month</small></div>
-<ul><li>Unlimited loans and branches</li><li>Branch-level access for officers</li><li>Exports for your core banking or accounting system</li><li>On-site training</li><li>Priority support</li></ul><a class="btn" href="#demo">Talk to us</a></div>
+<div class="price"><h3>Solo</h3><div class="amt">₱999<small> / month</small></div>
+<ul><li>Up to 50 loans</li><li>1 loan officer</li><li>Email reminders</li></ul><a class="btn" href="#demo">Book a demo</a></div>
+<div class="price hi"><h3>Lending company</h3><div class="amt">₱2,999<small> / month</small></div>
+<ul><li>Up to 500 loans</li><li>10 loan officers</li><li>Text reminders</li><li>Profit reports</li></ul><a class="btn pri" href="#demo">Book a demo</a></div>
+<div class="price"><h3>Rural bank and co-op</h3><div class="amt">From ₱9,999<small> / month</small></div>
+<ul><li>Unlimited loans</li><li>Multiple branches</li><li>On-site training</li></ul><a class="btn" href="#demo">Talk to us</a></div>
 </div>
-<p class="setup">One-time setup from ₱3,000, depending on how many existing loans and payment records we load for you. Text reminders are billed at cost, about ₱0.50 per text. Pay monthly, or pay for 12 months and get 2 months free.</p>
-<div class="founding"><div><b>Founding lender program</b><p style="color:var(--muted);margin-top:4px">For the first ten lenders in Panay: free setup and half price for six months, in exchange for monthly feedback.</p></div><a class="btn pri" href="#demo">Apply</a></div>
+<p class="setup">Setup from ₱3,000 · SMS at cost · Pay yearly, get 2 months free</p>
+<div class="founding"><div><b>Founding lender offer</b><p style="color:var(--muted);margin-top:4px">First 10 lenders in Panay: free setup, half price for 6 months.</p></div><a class="btn pri" href="#demo">Apply</a></div>
 </div>
 </section>
-<section class="band" data-slide="Get started">
+<section data-slide="Get started">
 <div class="wrap">
-<div class="sh"><p class="eyebrow">Getting started</p><h2>Live in about two weeks, without stopping collections</h2></div>
+<div class="sh"><p class="eyebrow">Getting started</p><h2>Live in about two weeks</h2></div>
 <div class="steps">
-<div class="step"><h3>Send what you have</h3><p>Your loan list, contracts, payment records and borrower contacts, in whatever form they're in: notebook photos, Excel or PDFs.</p></div>
-<div class="step"><h3>We load your book</h3><p>We enter every loan and payment, then check each balance with you and list anything that doesn't add up.</p></div>
-<div class="step"><h3>Train your team</h3><p>An hour for the owner, an hour for loan officers on their own phones. They start recording payments the same day.</p></div>
-<div class="step"><h3>Turn on reminders</h3><p>Once balances are confirmed, borrowers start getting reminders before their due dates.</p></div>
+<div class="step"><h3>Send your records</h3><p>Notebook photos, Excel or PDF.</p></div>
+<div class="step"><h3>We load your loans</h3><p>Every balance checked with you.</p></div>
+<div class="step"><h3>Train your team</h3><p>One hour, on their phones.</p></div>
+<div class="step"><h3>Turn on reminders</h3><p>Borrowers get reminded before due dates.</p></div>
 </div>
 </div>
 </section>
-<section id="faq" data-slide="FAQ">
+<section id="faq" class="band" data-slide="FAQ">
 <div class="wrap">
-<div class="sh"><p class="eyebrow">Questions</p><h2>What lenders ask us</h2></div>
+<div class="sh"><p class="eyebrow">Questions</p><h2>Quick answers</h2></div>
 <div class="faq">
-<details><summary>Does Pondo replace our accountant or bookkeeping system?</summary><p>No. Pondo tracks loans, collections and profit. Your accountant still keeps the books and files with the BIR, using the records Pondo exports.</p></details>
-<details><summary>We're a rural bank with a core banking system. Why add this?</summary><p>Pondo works as a collections desk beside your core system: reminders, daily collection lists and field officers on phones. Payments export to your core system, which stays the official record.</p></details>
-<details><summary>Can loan officers see every borrower?</summary><p>Only if you allow it. By default each officer sees only the borrowers assigned to them. Owner-only areas like profit and capital are locked with a passcode.</p></details>
-<details><summary>Do borrowers need to install anything?</summary><p>No. They receive reminders by email or text and receipts as a picture they can open on any phone.</p></details>
-<details><summary>We have years of loans in notebooks. Can you bring them in?</summary><p>Yes. Loading your existing loans is part of setup. We reconcile every balance with you before reminders go out.</p></details>
-<details><summary>Where is our data kept, and who owns it?</summary><p>You own your data and can export all of it at any time. It is stored with a major cloud provider, with daily backups. ID numbers are never stored.</p></details>
+<details><summary>Does it replace my accountant?</summary><p>No. It gives your accountant clean records.</p></details>
+<details><summary>Do borrowers need an app?</summary><p>No. They get emails, texts and picture receipts.</p></details>
+<details><summary>Can you load my old notebook loans?</summary><p>Yes, that's part of setup.</p></details>
+<details><summary>Who owns the data?</summary><p>You do. Export it anytime. Backed up daily.</p></details>
 </div>
 </div>
 </section>
 <section id="demo" class="band" data-slide="Book a demo">
 <div class="wrap cta">
-<div><p class="eyebrow">Book a demo</p><h2 style="margin-top:12px">See your own loans in Pondo.</h2><p>Send us a page of your loan list. We'll load it and walk you through it with your numbers instead of sample data, at your office or over a call.</p><p style="margin-top:12px;font-size:15px">Fill in the form and we'll turn it into a ready message you can send us by email or Messenger.</p>
+<div><p class="eyebrow">Book a demo</p><h2 style="margin-top:12px">See your own loans in Pondo.</h2><p>We'll show it with your own numbers.</p>
 <div class="contact"><p class="eyebrow">Talk to us directly</p><b>Engr. Juone Lenard S. Susvilla</b><span>Founder · Iloilo City</span><div class="c-row"><span class="c-k">Call or text</span><span class="mono" id="c-phone">0948 044 2196</span><button class="btn" type="button" data-copy="c-phone">Copy number</button></div><div class="c-row"><span class="c-k">Email</span><span class="mono" id="c-mail">jlsusvilla01@gmail.com</span><button class="btn" type="button" data-copy="c-mail">Copy email</button></div><div class="c-row"><span class="c-k">Messenger</span><a class="btn pri" href="https://m.me/engrjlsusvillapog" target="_blank" rel="noopener">Message me on Messenger</a></div><span class="sub-note" id="c-ok" hidden>Copied.</span></div></div>
 <form class="demo" id="demo-form">
 <div class="field"><label for="d-name">Your name</label><input id="d-name" name="name" required autocomplete="name"></div>
@@ -448,7 +431,7 @@ Pondo
 </section>
 <section id="card" data-slide="Save my contact">
 <div class="wrap">
-<div class="sh"><p class="eyebrow">Calling card</p><h2>Save my contact</h2><p>Scan the code with your phone camera to add me to your contacts. Tap the card to see the other side.</p></div>
+<div class="sh"><p class="eyebrow">Calling card</p><h2>Save my contact</h2></div>
 <div class="card-grid">
 <div style="display:grid;gap:10px;min-width:0">
 <button class="flip" type="button" id="flip" aria-label="Flip the calling card to see the other side">
@@ -457,11 +440,11 @@ Pondo
 <img class="flip-face flip-back" src="https://engineerjsusvilla.vercel.app/assets/calling-card-back.webp" width="2100" height="1200" alt="Back of the calling card with a website QR code and social links">
 </span>
 </button>
-<p class="sub-note" style="text-align:center;font-size:13px">Tap the card to flip it.</p>
+<p class="sub-note" style="text-align:center;font-size:13px">Tap to flip.</p>
 </div>
 <div class="card-save">
 <img src="https://engineerjsusvilla.vercel.app/assets/qr-contact.png" width="600" height="600" alt="QR code that saves Engr. Juone Susvilla to your phone contacts">
-<p class="sub-note" style="font-size:13px">Point your phone camera here to save my contact.</p>
+<p class="sub-note" style="font-size:13px">Scan to save my contact.</p>
 <div class="lines"><b>Engr. Juone Lenard S. Susvilla</b><span class="mono">0948 044 2196</span><span class="mono">jlsusvilla01@gmail.com</span></div>
 <a class="btn pri" href="https://m.me/engrjlsusvillapog" target="_blank" rel="noopener">Message me on Messenger</a>
 </div>
