@@ -1,0 +1,585 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Pondo for Lenders</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Pondo is the loan, collections and reminders system for Philippine lenders, rural banks, cooperatives and their accountants.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one scrolling pitch; hero pairs the promise with a live collections ledger; plain and sunken bands alternate */
+:root{
+--bg:#F4F7F6; --surface:#FFFFFF; --sunken:#E8EFEC; --ink:#0F1F1A; --muted:#566B64; --line:#D3DFDA;
+--accent:#0B6B4C; --accent-ink:#FFFFFF; --accent-soft:#DCEFE7; --gold:#B7791F; --gold-soft:#FBEFD9;
+--ok:#1F8A5B; --ok-soft:#DCF2E6; --warn:#A8670F; --warn-soft:#FBEED6; --bad:#BF3A30; --bad-soft:#F8E0DC; --info:#2D63B5; --info-soft:#E1EAF8;
+--font-display:'Sora','Segoe UI',system-ui,sans-serif;
+--font-body:'Manrope','Segoe UI',system-ui,sans-serif;
+--font-mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+--shadow:0 18px 48px rgba(15,31,26,.14);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+--bg:#0B1411; --surface:#121D19; --sunken:#0F1915; --ink:#E5EFEB; --muted:#93A8A0; --line:#24352F;
+--accent:#5FD3A2; --accent-ink:#07241A; --accent-soft:#163A2D; --gold:#E3AE5A; --gold-soft:#3A2C14;
+--ok:#4CC88B; --ok-soft:#153626; --warn:#E3A64A; --warn-soft:#3A2B13; --bad:#EE7A6D; --bad-soft:#3D1E1B; --info:#8AB2F2; --info-soft:#1B2A44;
+--shadow:0 18px 48px rgba(0,0,0,.55); color-scheme:dark;}}
+:root[data-theme="dark"]{
+--bg:#0B1411; --surface:#121D19; --sunken:#0F1915; --ink:#E5EFEB; --muted:#93A8A0; --line:#24352F;
+--accent:#5FD3A2; --accent-ink:#07241A; --accent-soft:#163A2D; --gold:#E3AE5A; --gold-soft:#3A2C14;
+--ok:#4CC88B; --ok-soft:#153626; --warn:#E3A64A; --warn-soft:#3A2B13; --bad:#EE7A6D; --bad-soft:#3D1E1B; --info:#8AB2F2; --info-soft:#1B2A44;
+--shadow:0 18px 48px rgba(0,0,0,.55); color-scheme:dark;}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--font-body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--surface)}
+h1,h2,h3{font-family:var(--font-display);letter-spacing:-.03em;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (min-width:700px){.wrap{padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px))}}
+.eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:700;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--surface);cursor:pointer;font-size:15px;font-family:var(--font-body)}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:hover{filter:brightness(1.06)}
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--font-display);font-weight:800;font-size:21px;letter-spacing:-.03em}
+.nav-links{display:flex;gap:22px;margin-left:auto;align-items:center}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:14.5px;font-weight:600}
+.nav-links a:hover{color:var(--ink)}
+.nav-links .btn{padding:8px 14px;font-size:14px;color:var(--accent-ink)}
+@media (max-width:760px){.nav-links a:not(.btn){display:none}}
+/* hero */
+.hero{border-bottom:1px solid var(--line);background:
+repeating-linear-gradient(0deg,transparent 0 31px,var(--line) 31px 32px),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center;padding-block:64px 110px}
+@media (max-width:940px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-block:44px 104px;gap:36px}}
+@media (max-width:520px){.hero .wrap{padding-block:40px 48px}}
+.hero h1{font-size:clamp(36px,5.6vw,64px);line-height:1;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--accent);background:linear-gradient(transparent 64%,var(--accent-soft) 64%)}
+.hero .lede{font-size:18px;color:var(--muted);max-width:34em;margin-top:22px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero .proof{display:flex;gap:18px;flex-wrap:wrap;margin-top:28px;font-size:13.5px;color:var(--muted)}
+.hero .proof span{display:flex;align-items:center;gap:8px}
+.hero .proof span::before{content:"₱";font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:0 4px}
+.board{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px;min-width:0}
+.board-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.board-h b{font-family:var(--font-display);font-size:17px}
+.board-h small{display:block;color:var(--muted);font-size:12px}
+.live{font-family:var(--font-mono);font-size:11px;color:var(--ok);display:flex;align-items:center;gap:6px;letter-spacing:.06em}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.strip{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:3px;margin-bottom:14px}
+.day{display:grid;gap:3px;justify-items:center;font-family:var(--font-mono);font-size:9.5px;color:var(--muted)}
+.day i{width:100%;height:34px;border-radius:4px;background:var(--sunken);position:relative;overflow:hidden}
+.day i b{position:absolute;inset:auto 0 0;background:var(--accent);border-radius:3px;transition:height .6s}
+.day.today i{outline:2px solid var(--accent);outline-offset:1px}
+.rows{display:grid;gap:6px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:13.5px;transition:background-color .5s}
+.row .who{display:flex;flex-direction:column;min-width:0}
+.row .who b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .who small{color:var(--muted);font-family:var(--font-mono);font-size:11px}
+.row .amt{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.pill{font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap;transition:background-color .5s,color .5s}
+.pill.paid{background:var(--ok-soft);color:var(--ok)}
+.pill.today{background:var(--warn-soft);color:var(--warn)}
+.pill.grace{background:var(--gold-soft);color:var(--gold)}
+.pill.late{background:var(--bad-soft);color:var(--bad)}
+.pill.soon{background:var(--info-soft);color:var(--info)}
+.row.flash{background:var(--accent-soft)}
+.float{position:absolute;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:10px 12px;font-size:12.5px;display:flex;flex-direction:column;gap:2px}
+.float .v{font-family:var(--font-mono);font-size:15px;font-weight:500}
+.f1{left:-28px;bottom:-86px;min-width:210px}
+.f2{right:-18px;top:-48px}
+.f2 .v{color:var(--accent)}
+@media (max-width:1180px){.f1{left:12px}.f2{right:12px}}
+@media (max-width:520px){.float{position:static;margin-top:10px;box-shadow:none}.f2{display:none}}
+/* sections */
+section{padding-block:80px}
+@media (max-width:700px){section{padding-block:56px}}
+.band{background:var(--sunken);border-block:1px solid var(--line)}
+.sh{display:grid;gap:14px;max-width:720px;margin-bottom:40px}
+.sh h2{font-size:clamp(28px,4vw,42px);line-height:1.06;font-weight:700}
+.sh p{color:var(--muted);font-size:17px}
+.pains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+@media (max-width:640px){.pains{grid-template-columns:minmax(0,1fr)}}
+.pain{background:var(--surface);padding:22px;display:flex;flex-direction:column;gap:10px}
+.pain q{font-family:var(--font-display);font-size:19px;font-weight:700;line-height:1.25;quotes:"“" "”"}
+.pain .tr{font-size:13px;color:var(--muted);font-style:italic}
+.pain p{color:var(--muted);font-size:14.5px}
+.pain .fix{color:var(--ink);font-size:14px;border-top:1px dashed var(--line);padding-top:10px}
+.pain .fix b{color:var(--ok)}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:16px}
+.mod{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.mod h3{font-size:18.5px}
+.mod p{color:var(--muted);font-size:14.5px}
+.mod .tag{font-family:var(--font-mono);font-size:11.5px;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:2px 8px;align-self:flex-start;margin-top:auto}
+.glyph{width:40px;height:40px;border-radius:10px;background:var(--accent-soft);display:grid;place-items:center}
+.receipt-demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
+@media (max-width:860px){.receipt-demo{grid-template-columns:minmax(0,1fr)}}
+.rcpt{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;font-size:14px;box-shadow:var(--shadow);max-width:420px;width:100%;justify-self:center;display:grid;gap:12px}
+.rcpt .top{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:2px dashed var(--line);padding-bottom:12px}
+.rcpt .top b{font-family:var(--font-display);font-size:16px}
+.rcpt dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0}
+.rcpt dt{color:var(--muted)}
+.rcpt dd{margin:0;text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.rcpt .big{font-family:var(--font-mono);font-size:26px;font-weight:500;text-align:center}
+.rcpt .note{font-size:11.5px;color:var(--muted);text-align:center;border-top:2px dashed var(--line);padding-top:10px}
+.checks{display:grid;gap:14px}
+.checks div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px}
+.checks span{width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-family:var(--font-mono);font-size:13px;font-weight:600}
+.checks b{display:block}
+.checks p{color:var(--muted);font-size:14.5px}
+.portals{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.portal{border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:14px;background:var(--surface);border:1px solid var(--line)}
+.portal.dark{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.portal.dark .eyebrow{color:inherit;opacity:.8}
+.portal h3{font-size:23px}
+.portal ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px}
+.law{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.law div{border-top:3px solid var(--ink);padding-top:14px;display:grid;gap:8px;align-content:start}
+.law b{font-family:var(--font-mono);font-size:13px;letter-spacing:.04em}
+.law h3{font-size:19px}
+.law p{color:var(--muted);font-size:14.5px}
+.disclaim{margin-top:28px;font-size:13px;color:var(--muted)}
+.cmp-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table.cmp{width:100%;border-collapse:collapse;font-size:14.5px;min-width:760px}
+.cmp th,.cmp td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cmp tr:last-child td{border-bottom:0}
+.cmp th{font-family:var(--font-display);font-size:15.5px}
+.cmp th.us,.cmp td.us{background:var(--accent-soft)}
+.cmp td:first-child{color:var(--muted);font-weight:600;width:22%}
+.y{color:var(--ok);font-weight:700} .n{color:var(--bad);font-weight:700} .m{color:var(--warn);font-weight:700}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;align-items:stretch}
+.price{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:16px}
+.price.hi{border:2px solid var(--accent)}
+.price h3{font-size:22px}
+.price .amt{font-family:var(--font-mono);font-size:32px;font-weight:500;letter-spacing:-.03em}
+.price .amt small{font-size:14px;color:var(--muted);font-family:var(--font-body);letter-spacing:0}
+.price ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:14.5px}
+.price li{padding-left:22px;position:relative}
+.price li::before{content:"";position:absolute;left:2px;top:.55em;width:10px;height:6px;border-left:2px solid var(--ok);border-bottom:2px solid var(--ok);transform:rotate(-45deg)}
+.price .btn{margin-top:auto;justify-content:center}
+.founding{margin-top:20px;border:1px dashed var(--accent);border-radius:14px;padding:20px 22px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--surface)}
+.founding b{font-family:var(--font-display);font-size:19px}
+.setup{margin-top:14px;color:var(--muted);font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;counter-reset:s}
+.step{display:grid;gap:8px;counter-increment:s;align-content:start}
+.step::before{content:counter(s);font-family:var(--font-mono);font-size:13px;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center}
+.step h3{font-size:18px}
+.step p{color:var(--muted);font-size:14.5px}
+.faq{display:grid;gap:10px;max-width:820px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.faq summary{cursor:pointer;font-weight:700;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--font-mono);color:var(--muted)}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin-top:10px;color:var(--muted);font-size:15px}
+.cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+@media (max-width:860px){.cta{grid-template-columns:minmax(0,1fr)}}
+.cta h2{font-size:clamp(30px,4.5vw,46px);line-height:1.04}
+.cta p{color:var(--muted);margin-top:14px;font-size:17px}
+form.demo{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+form.demo .full{grid-column:1/-1}
+@media (max-width:520px){form.demo{grid-template-columns:minmax(0,1fr)}}
+.field{display:grid;gap:6px;min-width:0}
+.field label{font-size:13px;font-weight:700;color:var(--muted)}
+.field input,.field select,.field textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px 12px;width:100%;min-width:0}
+.field textarea{min-height:90px;resize:vertical}
+.sent{grid-column:1/-1;background:var(--ok-soft);color:var(--ink);border-radius:10px;padding:12px 14px;font-size:14.5px}
+.trybox{display:grid;gap:16px}
+.try-top{display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.try-stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;gap:2px;min-width:140px}
+.stat span{font-size:12px;color:var(--muted);font-weight:600}
+.stat b{font-family:var(--font-mono);font-size:18px;font-weight:500;font-variant-numeric:tabular-nums}
+.try-acts{display:flex;gap:10px;flex-wrap:wrap}
+.try-tbl{min-width:640px}
+.try-tbl td{vertical-align:middle}
+.try-tbl td:first-child{color:var(--ink);font-weight:700;width:auto}
+.try-tbl .r{text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.try-tbl .btn{padding:6px 12px;font-size:13px}
+.try-out{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:12px}
+.sub-note{color:var(--muted);font-size:14.5px}
+.mail{border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13.5px;display:grid;gap:4px;background:var(--bg)}
+.mail b{font-size:14px}
+.mail small{color:var(--muted);font-family:var(--font-mono);font-size:11.5px}
+.msg-box{grid-column:1/-1;display:grid;gap:10px;background:var(--ok-soft);border-radius:10px;padding:14px}
+.msg-box pre{margin:0;white-space:pre-wrap;font:13.5px/1.5 var(--font-mono);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;max-height:220px;overflow:auto}
+.msg-box .row2{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
+.contact{margin-top:22px;display:grid;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.contact b{font-family:var(--font-display);font-size:18px}
+.contact .c-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.contact .c-row .btn{padding:6px 12px;font-size:13px}
+.contact .c-k{font-size:12px;font-weight:700;color:var(--muted);min-width:84px}
+.card-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:center}
+@media (max-width:860px){.card-grid{grid-template-columns:minmax(0,1fr)}}
+.flip{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;perspective:1600px;border-radius:14px}
+.flip-inner{position:relative;display:block;aspect-ratio:7/4;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.7,.2,1);max-width:100%}
+.flip.is-flipped .flip-inner{transform:rotateY(180deg)}
+.flip-face{position:absolute;inset:0;width:100%;height:100%;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:var(--shadow)}
+.flip-back{transform:rotateY(180deg)}
+.card-save{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:12px;justify-items:center;text-align:center}
+.card-save img{width:100%;max-width:200px;height:auto;border-radius:10px;background:#fff}
+.card-save .lines{display:grid;gap:4px;font-size:15px}
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){.live::before{animation:none}.row,.pill,.day i b{transition:none}}
+/* Presentation scrolling, like Balay */
+.slide-count,.slide-dots,.scroll-hint{display:none}
+@media (min-width:900px) and (hover:hover) and (prefers-reduced-motion:no-preference){
+html{scroll-snap-type:y proximity;scroll-padding-top:62px}
+[data-slide]{min-height:calc(100vh - 62px);scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center}
+.hero[data-slide]{position:relative}
+.nav-links{margin-left:0}
+.slide-count{display:inline-block;margin-left:auto;font:500 13px/1 var(--font-mono);letter-spacing:.08em;color:var(--muted)}
+.slide-count b{color:var(--accent);font-weight:500}
+.slide-dots{position:fixed;z-index:9;right:max(18px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);display:grid;gap:10px}
+.slide-dots button{position:relative;width:10px;height:10px;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,var(--ink) 22%,transparent);cursor:pointer;transition:height .25s,background .25s}
+.slide-dots button:hover{background:color-mix(in srgb,var(--ink) 50%,transparent)}
+.slide-dots button.on{height:26px;border-radius:6px;background:var(--accent)}
+.slide-dots button span{position:absolute;right:20px;top:50%;transform:translateY(-50%);padding:4px 9px;border-radius:6px;white-space:nowrap;font:600 13px/1.2 var(--font-body);color:var(--surface);background:var(--ink);opacity:0;pointer-events:none;transition:opacity .2s}
+.slide-dots button:hover span,.slide-dots button:focus-visible span{opacity:1}
+.scroll-hint{display:block;position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font:500 12px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;animation:hint-bob 2.2s ease-in-out infinite}
+.scroll-hint:hover{color:var(--accent)}
+}
+@keyframes hint-bob{50%{transform:translate(-50%,6px)}}
+</style></head><body>
+<header class="nav">
+<div class="wrap">
+<a class="brand" href="#top" aria-label="Pondo home">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--accent)"/><path d="M11 24V8h6a5 5 0 0 1 0 10h-6" fill="none" stroke="var(--accent-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 12.5h15M8 15.5h15" stroke="var(--accent-ink)" stroke-width="1.8" stroke-linecap="round"/></svg>
+Pondo
+</a>
+<span class="slide-count" aria-hidden="true"><b>01</b> / 13</span>
+<nav class="nav-links" aria-label="Page sections">
+<a href="#features">Features</a>
+<a href="#try">Try it</a>
+<a href="#who">Who it's for</a>
+<a href="#compliance">Compliance</a>
+<a href="#pricing">Pricing</a>
+<a href="#faq">FAQ</a>
+<a href="#card">Contact</a>
+<a class="btn pri" href="#demo">Book a demo</a>
+</nav>
+</div>
+</header>
+<main id="top">
+<div class="hero" data-slide="Home">
+<a class="scroll-hint" href="#features">Scroll or press ↓</a>
+<div class="wrap">
+<div>
+<p class="eyebrow">Made in Iloilo, for Philippine lenders</p>
+<h1 style="margin-top:14px">Every peso you lend, tracked until it <em>comes home</em>.</h1>
+<p class="lede">Pondo keeps your borrowers, loan schedules, payments, receipts and penalties in one place. It reminds borrowers before they're late, tells you who to collect from today, and shows how much each loan really earns. Your loan officers work from their phones. Your accountant gets clean records.</p>
+<div class="ctas"><a class="btn pri" href="#demo">Book a demo</a><a class="btn" href="#try">Try it now</a></div>
+<div class="proof"><span>Email and text reminders</span><span>Receipts in one tap</span><span>Desktop app and phone</span></div>
+</div>
+<div class="board" aria-label="Example: a day of collections in Pondo, with sample borrowers">
+<div class="board-h"><div><b>Collections · November</b><small>Sample lender · 23 active loans</small></div><span class="live">LIVE LEDGER</span></div>
+<div class="strip" id="strip" aria-hidden="true"></div>
+<div class="rows" id="rows"></div>
+<div class="float f2" aria-hidden="true"><span class="eyebrow">Reminder sent</span><span class="v" id="rem-t">3 days before due</span></div>
+<div class="float f1"><span class="eyebrow">Profit if everyone pays</span><span class="v">₱104,913.65</span><span style="color:var(--muted)">23 loans · ₱261,504.73 released</span></div>
+</div>
+</div>
+</div>
+<section data-slide="Pain points">
+<div class="wrap">
+<div class="sh"><p class="eyebrow">Sound familiar?</p><h2>The questions every lender asks before lunch</h2><p>Most small lenders still run on a notebook, a spreadsheet and a group chat. Pondo answers these before anyone has to scroll through Messenger.</p></div>
+<div class="pains">
+<div class="pain"><q>Sin-o pa ang wala kabayad subong?</q><span class="tr">Who still hasn't paid today?</span><p>The list lives in one person's notebook. When they're out, nobody knows who to call.</p><p class="fix"><b>With Pondo:</b> the dashboard shows who is due today, who is in the grace period and who is past due, with amounts.</p></div>
+<div class="pain"><q>Magkano pa ang balance ko?</q><span class="tr">How much do I still owe?</span><p>Borrowers message for their balance. Someone adds up payments by hand, and the answer changes depending on who you ask.</p><p class="fix"><b>With Pondo:</b> every loan has a schedule with each installment marked paid, partly paid or late. The balance is always the same number.</p></div>
+<div class="pain"><q>May resibo ba 'yung bayad?</q><span class="tr">Is there a receipt for that payment?</span><p>Cash goes into a drawer, GCash screenshots stay on a phone, and nobody can prove what was collected last month.</p><p class="fix"><b>With Pondo:</b> each payment is recorded the same day with its reference or screenshot, and a receipt is sent to the borrower.</p></div>
+<div class="pain"><q>Kumikita ba talaga tayo?</q><span class="tr">Are we actually making money?</span><p>Interest, processing fees, penalties and expenses are scattered, so profit is a guess.</p><p class="fix"><b>With Pondo:</b> profit per loan, profit earned so far and net profit after expenses, sorted by what earns the most.</p></div>
+</div>
+</div>
+</section>
+<section class="band" id="features" data-slide="Features">
+<div class="wrap">
+<div class="sh"><p class="eyebrow">What's inside</p><h2>Everything between releasing the cash and the last installment</h2><p>Built around how Philippine lenders actually work: monthly, semi-monthly or salary-deduction schedules, cash and GCash collections, grace periods, and a loan officer who is out in the field.</p></div>
+<div class="mods">
+<div class="mod"><div class="glyph"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="2" width="16" height="18" rx="2"/><path d="M7 7h8M7 11h8M7 15h4"/></g></svg></div><h3>Loan accounts and schedules</h3><p>Principal, processing fee, cash released, interest and term, with a dated schedule for every installment. Restructured loans keep their history.</p><span class="tag">Flat or custom schedules</span></div>
+<div class="mod"><div class="glyph"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="5" width="18" height="12" rx="2"/><path d="M2 9h18M6 13h3"/></g></svg></div><h3>Payments and receipts</h3><p>Record cash, GCash or bank payments with a reference number or screenshot. Pondo issues a payment acknowledgment to send as a picture or PDF.</p><span class="tag">Same-day rule built in</span></div>
+<div class="mod"><div class="glyph"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"><path d="M4 4h14v14H4z"/><path d="M4 8h14M8 2v4M14 2v4"/></g><rect x="11" y="11" width="4" height="4" rx="1" fill="var(--accent)"/></svg></div><h3>Collections calendar</h3><p>A month view of every due date, colored by status. Save the month as one picture to post in your team's group chat.</p><span class="tag">Due today · Grace · Past due</span></div>
+<div class="mod"><div class="glyph"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 1-11.6 7.1L3 19.5l1.4-4.9A8 8 0 1 1 20 11z"/><path d="M8 10h6M8 13h4"/></g></svg></div><h3>Automatic reminders</h3><p>Every morning Pondo emails borrowers 3 days before, on the due date, and 4 and 8 days after if unpaid. Text reminders go out from your phone or automatically.</p><span class="tag">Email · SMS</span></div>
+<div class="mod"><div class="glyph"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="12" r="8"/><path d="M11 7v5l3 2M8 2h6"/></g></svg></div><h3>Grace periods and penalties</h3><p>Set a grace period and a late fee, flat or tiered by days late. Every charge or waiver is recorded with who approved it.</p><span class="tag">Charge or waive, with a log</span></div>
+<div class="mod"><div class="glyph"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"><path d="M3 18 8 11l4 3 7-9"/><path d="M3 3v15h16"/></g></svg></div><h3>Profit per loan</h3><p>What each loan earns if paid in full, what it has earned so far, and net profit after expenses. Sort by highest profit, return or longest term.</p><span class="tag">Net of expenses</span></div>
+<div class="mod"><div class="glyph"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h8l4 4v14H5z"/><path d="m8 13 2 2 4-4"/></g></svg></div><h3>Borrower records</h3><p>Contact details, home address, signed contract, and whether a valid ID was checked. New loans are blocked until the ID is verified.</p><span class="tag">No ID, no new loan</span></div>
+<div class="mod"><div class="glyph"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M11 7v4M11 14.5v.5"/></g></svg></div><h3>Reconciliation</h3><p>Pondo flags missing release dates, unverified cash releases, duplicate payments and balances that don't add up, so they get fixed instead of forgotten.</p><span class="tag">Review items · Data gaps</span></div>
+<div class="mod"><div class="glyph"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="10" width="12" height="9" rx="2"/><path d="M8 10V7a3 3 0 0 1 6 0v3"/></g></svg></div><h3>Team access and audit log</h3><p>Each loan officer has their own login and sees only their borrowers. The owner area is locked with a passcode, and every change is logged.</p><span class="tag">Owner · Manager · Officer</span></div>
+</div>
+</div>
+</section>
+<section id="try" data-slide="Try it">
+<div class="wrap">
+<div class="sh"><p class="eyebrow">Try it here</p><h2>Run a lender's morning in 30 seconds</h2><p>This is a small working copy with sample borrowers. Record a payment, then run the morning reminders. Nothing you do here is saved or sent.</p></div>
+<div class="trybox">
+<div class="try-top">
+<div class="try-stats" id="try-stats"></div>
+<div class="try-acts"><button class="btn" type="button" id="try-rem">Run morning reminders</button><button class="btn" type="button" id="try-reset">Reset sample</button></div>
+</div>
+<div class="cmp-wrap"><table class="cmp try-tbl"><thead><tr><th>Borrower</th><th>Installment</th><th>Due</th><th class="r">Amount</th><th>Status</th><th></th></tr></thead><tbody id="try-rows"></tbody></table></div>
+<div class="try-out" id="try-out" aria-live="polite"><p class="sub-note">Tap <b>Record payment</b> on any row to see the receipt Pondo makes.</p></div>
+</div>
+</div>
+</section>
+<section data-slide="Receipts">
+<div class="wrap receipt-demo">
+<div class="rcpt" aria-label="Example payment acknowledgment with sample data">
+<div class="top"><b>Payment acknowledgment</b><span class="mono" style="color:var(--muted);font-size:12px">PF-261119-7VO0Q</span></div>
+<div class="big">₱1,500.00</div>
+<dl>
+<dt>Borrower</dt><dd>M. Santos</dd>
+<dt>Loan</dt><dd>LN-014 · #2 of 6</dd>
+<dt>Paid on</dt><dd>Nov 19, 2026</dd>
+<dt>Method</dt><dd>GCash · ref 7768</dd>
+<dt>Balance left</dt><dd>₱6,000.00</dd>
+</dl>
+<p class="note">Sample data. This acknowledges payment received. It is not an official BIR receipt.</p>
+</div>
+<div>
+<div class="sh" style="margin-bottom:24px"><p class="eyebrow">The daily rule</p><h2>Three steps for every payment, checked by the system</h2><p>Lost receipts and late entries are where money goes missing. Pondo turns good habits into a checklist on the dashboard.</p></div>
+<div class="checks">
+<div><span>1</span><div><b>Record it the same day</b><p>Payments entered days later are flagged, so the owner knows which ones to double-check.</p></div></div>
+<div><span>2</span><div><b>Attach the reference or screenshot</b><p>GCash and bank payments need a reference number or a picture before they count.</p></div></div>
+<div><span>3</span><div><b>Send the receipt to the borrower</b><p>One tap makes the receipt. The officer marks it sent, and unsent receipts stay on the to-do list.</p></div></div>
+</div>
+</div>
+</div>
+</section>
+<section class="band" id="who" data-slide="Who it's for">
+<div class="wrap">
+<div class="sh"><p class="eyebrow">Who it's for</p><h2>One record, the right view for each person</h2><p>Owners see everything. Loan officers see their own borrowers. Accountants get exports and a full history without touching the live records.</p></div>
+<div class="portals">
+<div class="portal dark"><p class="eyebrow">Lending companies and private lenders</p><h3>Run the whole book from one screen</h3><ul><li>Collections today, this week and past due</li><li>Profit per loan and net profit</li><li>Penalties charged or waived, with approval</li><li>Passcode-locked owner area</li></ul></div>
+<div class="portal"><p class="eyebrow">Rural banks and cooperatives</p><h3>A collections desk beside your core system</h3><ul><li>Field officers work from their phones</li><li>Daily reminder emails and text lists</li><li>Branch-by-branch officer access</li><li>Export payments to your core banking or accounting system</li></ul></div>
+<div class="portal"><p class="eyebrow">Accountants and auditors</p><h3>Records you can actually check</h3><ul><li>Every payment with its reference or screenshot</li><li>Audit log of every edit, void and waiver</li><li>CSV exports of loans, payments and expenses</li><li>Review items for anything that doesn't reconcile</li></ul></div>
+</div>
+</div>
+</section>
+<section id="compliance" data-slide="Compliance">
+<div class="wrap">
+<div class="sh"><p class="eyebrow">Built for Philippine rules</p><h2>The paperwork habits regulators expect, built into daily work</h2></div>
+<div class="law">
+<div><b>RA 9474 · SEC</b><h3>Lending Company Regulation Act</h3><p>Keep complete loan and payment records per borrower, with dates, amounts and who recorded them, ready when the SEC asks.</p></div>
+<div><b>RA 3765</b><h3>Truth in Lending Act</h3><p>Every loan shows the cash released, fees deducted, total finance charge and the full schedule, so borrowers see the true cost before they sign.</p></div>
+<div><b>RA 10173</b><h3>Data Privacy Act</h3><p>Officers see only their own borrowers. Pondo records that an ID was checked, never the ID number. Every change is logged.</p></div>
+<div><b>BIR</b><h3>Clean books for your accountant</h3><p>Receipts are labeled payment acknowledgments, not official receipts. Collections and expenses export cleanly for bookkeeping and filing.</p></div>
+</div>
+<p class="disclaim">Pondo helps you keep records and compute. It does not replace advice from your lawyer, compliance officer or accountant, and it is not a substitute for a bank's core banking system.</p>
+</div>
+</section>
+<section class="band" data-slide="Compare">
+<div class="wrap">
+<div class="sh"><p class="eyebrow">Compared with the usual options</p><h2>Made for lenders with 20 to 2,000 active loans</h2></div>
+<div class="cmp-wrap"><table class="cmp">
+<thead><tr><th></th><th>Notebook, Excel and group chats</th><th>Generic accounting software</th><th>Core banking system</th><th class="us">Pondo</th></tr></thead>
+<tbody>
+<tr><td>Who to collect from today</td><td><span class="n">Manual</span>, if someone remembers</td><td><span class="n">No</span>, not built for loans</td><td><span class="y">Yes</span></td><td class="us"><span class="y">Yes</span>, on the dashboard and calendar</td></tr>
+<tr><td>Reminders to borrowers</td><td><span class="n">Manual</span> messages</td><td><span class="n">No</span></td><td><span class="m">Often an add-on</span></td><td class="us"><span class="y">Daily email</span> and text lists</td></tr>
+<tr><td>Profit per loan</td><td><span class="m">With formulas</span></td><td><span class="m">Totals only</span></td><td><span class="y">Yes</span></td><td class="us"><span class="y">Yes</span>, sorted and net of expenses</td></tr>
+<tr><td>Field officers on phones</td><td><span class="n">No</span></td><td><span class="n">No</span></td><td><span class="m">Sometimes</span></td><td class="us"><span class="y">Yes</span>, with their own logins</td></tr>
+<tr><td>Time to go live</td><td>Already there</td><td>Weeks</td><td>6 to 12 months</td><td class="us">About 1 to 2 weeks</td></tr>
+<tr><td>Cost</td><td>Free, until money goes missing</td><td>Monthly fee</td><td>Large license and setup</td><td class="us">Small monthly fee</td></tr>
+</tbody>
+</table></div>
+</div>
+</section>
+<section id="pricing" data-slide="Pricing">
+<div class="wrap">
+<div class="sh"><p class="eyebrow">Pricing</p><h2>Monthly subscription, no license to buy</h2><p>Prices are in pesos and exclude VAT. Every plan includes hosting, daily backups, updates and support in English, Tagalog and Hiligaynon.</p></div>
+<div class="prices">
+<div class="price"><h3>Solo</h3><p style="color:var(--muted)">One owner, moving off the notebook.</p><div class="amt">₱999<small> / month</small></div>
+<ul><li>Up to 50 active loans</li><li>1 owner and 1 loan officer</li><li>Schedules, payments and receipts</li><li>Daily email reminders</li><li>Collections calendar</li></ul><a class="btn" href="#demo">Book a demo</a></div>
+<div class="price hi"><h3>Lending company</h3><p style="color:var(--muted)">A growing book and a field team.</p><div class="amt">₱2,999<small> / month</small></div>
+<ul><li>Up to 500 active loans</li><li>Up to 10 loan officers</li><li>Automatic text reminders (SMS at cost)</li><li>Profit per loan and net profit</li><li>Desktop app for Windows and phone access</li><li>Reconciliation and audit log</li></ul><a class="btn pri" href="#demo">Book a demo</a></div>
+<div class="price"><h3>Rural bank and cooperative</h3><p style="color:var(--muted)">Several branches and more officers.</p><div class="amt">From ₱9,999<small> / month</small></div>
+<ul><li>Unlimited loans and branches</li><li>Branch-level access for officers</li><li>Exports for your core banking or accounting system</li><li>On-site training</li><li>Priority support</li></ul><a class="btn" href="#demo">Talk to us</a></div>
+</div>
+<p class="setup">One-time setup from ₱3,000, depending on how many existing loans and payment records we load for you. Text reminders are billed at cost, about ₱0.50 per text. Pay monthly, or pay for 12 months and get 2 months free.</p>
+<div class="founding"><div><b>Founding lender program</b><p style="color:var(--muted);margin-top:4px">For the first ten lenders in Panay: free setup and half price for six months, in exchange for monthly feedback.</p></div><a class="btn pri" href="#demo">Apply</a></div>
+</div>
+</section>
+<section class="band" data-slide="Get started">
+<div class="wrap">
+<div class="sh"><p class="eyebrow">Getting started</p><h2>Live in about two weeks, without stopping collections</h2></div>
+<div class="steps">
+<div class="step"><h3>Send what you have</h3><p>Your loan list, contracts, payment records and borrower contacts, in whatever form they're in: notebook photos, Excel or PDFs.</p></div>
+<div class="step"><h3>We load your book</h3><p>We enter every loan and payment, then check each balance with you and list anything that doesn't add up.</p></div>
+<div class="step"><h3>Train your team</h3><p>An hour for the owner, an hour for loan officers on their own phones. They start recording payments the same day.</p></div>
+<div class="step"><h3>Turn on reminders</h3><p>Once balances are confirmed, borrowers start getting reminders before their due dates.</p></div>
+</div>
+</div>
+</section>
+<section id="faq" data-slide="FAQ">
+<div class="wrap">
+<div class="sh"><p class="eyebrow">Questions</p><h2>What lenders ask us</h2></div>
+<div class="faq">
+<details><summary>Does Pondo replace our accountant or bookkeeping system?</summary><p>No. Pondo tracks loans, collections and profit. Your accountant still keeps the books and files with the BIR, using the records Pondo exports.</p></details>
+<details><summary>We're a rural bank with a core banking system. Why add this?</summary><p>Pondo works as a collections desk beside your core system: reminders, daily collection lists and field officers on phones. Payments export to your core system, which stays the official record.</p></details>
+<details><summary>Can loan officers see every borrower?</summary><p>Only if you allow it. By default each officer sees only the borrowers assigned to them. Owner-only areas like profit and capital are locked with a passcode.</p></details>
+<details><summary>Do borrowers need to install anything?</summary><p>No. They receive reminders by email or text and receipts as a picture they can open on any phone.</p></details>
+<details><summary>We have years of loans in notebooks. Can you bring them in?</summary><p>Yes. Loading your existing loans is part of setup. We reconcile every balance with you before reminders go out.</p></details>
+<details><summary>Where is our data kept, and who owns it?</summary><p>You own your data and can export all of it at any time. It is stored with a major cloud provider, with daily backups. ID numbers are never stored.</p></details>
+</div>
+</div>
+</section>
+<section id="demo" class="band" data-slide="Book a demo">
+<div class="wrap cta">
+<div><p class="eyebrow">Book a demo</p><h2 style="margin-top:12px">See your own loans in Pondo.</h2><p>Send us a page of your loan list. We'll load it and walk you through it with your numbers instead of sample data, at your office or over a call.</p><p style="margin-top:12px;font-size:15px">Fill in the form and we'll turn it into a ready message you can send us by email or Messenger.</p>
+<div class="contact"><p class="eyebrow">Talk to us directly</p><b>Engr. Juone Lenard S. Susvilla</b><span>Founder · Iloilo City</span><div class="c-row"><span class="c-k">Call or text</span><span class="mono" id="c-phone">0948 044 2196</span><button class="btn" type="button" data-copy="c-phone">Copy number</button></div><div class="c-row"><span class="c-k">Email</span><span class="mono" id="c-mail">jlsusvilla01@gmail.com</span><button class="btn" type="button" data-copy="c-mail">Copy email</button></div><div class="c-row"><span class="c-k">Messenger</span><a class="btn pri" href="https://m.me/engrjlsusvillapog" target="_blank" rel="noopener">Message me on Messenger</a></div><span class="sub-note" id="c-ok" hidden>Copied.</span></div></div>
+<form class="demo" id="demo-form">
+<div class="field"><label for="d-name">Your name</label><input id="d-name" name="name" required autocomplete="name"></div>
+<div class="field"><label for="d-co">Business name</label><input id="d-co" name="company" required autocomplete="organization"></div>
+<div class="field"><label for="d-mobile">Mobile number</label><input id="d-mobile" name="mobile" required autocomplete="tel" inputmode="tel"></div>
+<div class="field"><label for="d-type">Type of lender</label><select id="d-type" name="type"><option>Private lender</option><option>Lending company</option><option>Rural bank</option><option>Cooperative</option><option>Accountant or bookkeeper</option></select></div>
+<div class="field"><label for="d-loans">Active loans</label><select id="d-loans" name="loans"><option>Under 50</option><option>50 to 200</option><option>200 to 1,000</option><option>Over 1,000</option></select></div>
+<div class="field"><label for="d-track">Tracked today in</label><select id="d-track" name="track"><option>Notebook</option><option>Excel or Google Sheets</option><option>Accounting software</option><option>Core banking system</option></select></div>
+<div class="field full"><label for="d-msg">What's the hardest part of collections for you?</label><textarea id="d-msg" name="message" placeholder="Example: borrowers forget due dates, and we don't know who paid in cash"></textarea></div>
+<div class="full"><button class="btn pri" type="submit">Request a demo</button></div>
+<div class="msg-box" id="d-sent" hidden>
+<b>Your request is ready. Send it to us and we'll set up your demo.</b>
+<pre id="d-text"></pre>
+<div class="row2"><button class="btn pri" type="button" id="d-copy">Copy message</button><span>Email it to <b class="mono" id="d-mail">jlsusvilla01@gmail.com</b>, text it to <b class="mono">0948 044 2196</b>, or <a href="https://m.me/engrjlsusvillapog" target="_blank" rel="noopener">paste it in Messenger</a>.</span></div>
+<span id="d-copied" class="sub-note" hidden>Copied. Paste it into your email or Messenger.</span>
+</div>
+</form>
+</div>
+</section>
+<section id="card" data-slide="Save my contact">
+<div class="wrap">
+<div class="sh"><p class="eyebrow">Calling card</p><h2>Save my contact</h2><p>Scan the code with your phone camera to add me to your contacts. Tap the card to see the other side.</p></div>
+<div class="card-grid">
+<div style="display:grid;gap:10px;min-width:0">
+<button class="flip" type="button" id="flip" aria-label="Flip the calling card to see the other side">
+<span class="flip-inner">
+<img class="flip-face" src="https://engineerjsusvilla.vercel.app/assets/calling-card-front.webp" width="2100" height="1200" alt="Front of the calling card of Engr. Juone Lenard S. Susvilla with phone, email and website">
+<img class="flip-face flip-back" src="https://engineerjsusvilla.vercel.app/assets/calling-card-back.webp" width="2100" height="1200" alt="Back of the calling card with a website QR code and social links">
+</span>
+</button>
+<p class="sub-note" style="text-align:center;font-size:13px">Tap the card to flip it.</p>
+</div>
+<div class="card-save">
+<img src="https://engineerjsusvilla.vercel.app/assets/qr-contact.png" width="600" height="600" alt="QR code that saves Engr. Juone Susvilla to your phone contacts">
+<p class="sub-note" style="font-size:13px">Point your phone camera here to save my contact.</p>
+<div class="lines"><b>Engr. Juone Lenard S. Susvilla</b><span class="mono">0948 044 2196</span><span class="mono">jlsusvilla01@gmail.com</span></div>
+<a class="btn pri" href="https://m.me/engrjlsusvillapog" target="_blank" rel="noopener">Message me on Messenger</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><span>Pondo · Loans, collections and reminders for Philippine lenders · Iloilo City</span><span>Contact: <span class="mono">0948 044 2196</span> · <span class="mono">jlsusvilla01@gmail.com</span> · All names and amounts on this page are sample data.</span></div></footer>
+<script>
+(() => {
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// 14-day strip
+const strip = document.getElementById('strip');
+const days = ['M','T','W','T','F','S','S'];
+const heights = [40,70,20,0,55,90,30,65,0,45,80,25,60,35];
+strip.innerHTML = heights.map((h,i) => `<div class="day${i===2?' today':''}"><i><b style="height:${h}%"></b></i><span>${16+i}</span></div>`).join('');
+// sample collections
+const people = [
+{n:'R. Villanueva', l:'LN-031 · #4', a:'₱2,500'},
+{n:'J. Mabini', l:'LN-027 · #2', a:'₱1,000'},
+{n:'C. Lopez', l:'LN-019 · #6', a:'₱4,410'},
+{n:'A. Dela Cruz', l:'LN-022 · #5', a:'₱1,500'},
+{n:'M. Torres', l:'LN-035 · #1', a:'₱6,300'}
+];
+const label = {paid:'Paid',today:'Due today',grace:'In grace',late:'Past due',soon:'In 3 days'};
+const state = ['paid','today','grace','late','soon'];
+const rows = document.getElementById('rows');
+rows.innerHTML = people.map((p,i) => `<div class="row" data-i="${i}"><span class="who"><b>${p.n}</b><small>${p.l}</small></span><span class="amt">${p.a}</span><span class="pill ${state[i]}">${label[state[i]]}</span></div>`).join('');
+if (reduce) return;
+const flow = {soon:'today',today:'paid',grace:'paid',late:'grace',paid:'soon'};
+const msgs = ['3 days before due','on the due date','4 days after due','receipt sent'];
+let k = 0, m = 0;
+setInterval(() => {
+const i = k++ % people.length;
+const row = rows.children[i], pill = row.querySelector('.pill');
+const cur = state[i], next = flow[cur];
+state[i] = next; pill.className = 'pill ' + next; pill.textContent = label[next];
+row.classList.add('flash'); setTimeout(() => row.classList.remove('flash'), 900);
+document.getElementById('rem-t').textContent = msgs[m++ % msgs.length];
+const bars = strip.querySelectorAll('b'); const b = bars[Math.floor(Math.random()*bars.length)];
+b.style.height = Math.round(20 + Math.random()*75) + '%';
+}, 2600);
+})();
+(() => {
+const f = document.getElementById('demo-form');
+const box = document.getElementById('d-sent'), pre = document.getElementById('d-text'), ok = document.getElementById('d-copied');
+f.addEventListener('submit', e => {
+e.preventDefault();
+const d = new FormData(f), g = k => (d.get(k) || '').toString().trim();
+pre.textContent = `Hi! I'd like a demo of Pondo.\n\nName: ${g('name')}\nBusiness: ${g('company')}\nMobile: ${g('mobile')}\nType: ${g('type')}\nActive loans: ${g('loans')}\nTracked today in: ${g('track')}` + (g('message') ? `\nHardest part of collections: ${g('message')}` : '');
+ok.hidden = true; box.hidden = false; box.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest'});
+});
+document.getElementById('flip').addEventListener('click', e => e.currentTarget.classList.toggle('is-flipped'));
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => {
+const el = document.getElementById(b.dataset.copy), okc = document.getElementById('c-ok');
+const sel = () => { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); okc.textContent = 'Selected. Press copy on your device.'; okc.hidden = false; };
+try { navigator.clipboard.writeText(el.textContent).then(() => { okc.textContent = (b.dataset.copy === 'c-phone' ? 'Number' : 'Email') + ' copied.'; okc.hidden = false; }, sel); } catch (e) { sel(); }
+}));
+document.getElementById('d-copy').addEventListener('click', () => {
+const text = pre.textContent;
+const select = () => { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); ok.textContent = 'Selected. Press copy on your device, then paste it into your email or Messenger.'; ok.hidden = false; };
+try { navigator.clipboard.writeText(text).then(() => { ok.textContent = 'Copied. Paste it into your email or Messenger.'; ok.hidden = false; }, select); } catch (e) { select(); }
+});
+})();
+(() => {
+const peso = v => '₱' + v.toLocaleString('en-PH', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const seed = () => [
+{who:'R. Villanueva', inst:'#4 of 6', due:'Nov 22', amt:2500, st:'today', email:'rvillanueva@example.com'},
+{who:'J. Mabini', inst:'#2 of 9', due:'Nov 25', amt:1000, st:'soon', email:'jmabini@example.com'},
+{who:'C. Lopez', inst:'#6 of 7', due:'Nov 18', amt:4410, st:'late', late:4, pen:500, email:'clopez@example.com'},
+{who:'A. Dela Cruz', inst:'#5 of 6', due:'Nov 20', amt:1500, st:'grace', late:2, email:'adelacruz@example.com'},
+{who:'M. Torres', inst:'#1 of 2', due:'Nov 15', amt:6300, st:'paid', email:'mtorres@example.com'}
+];
+let rows = seed(), receiptNo = 4120;
+const label = {paid:'Paid',today:'Due today',grace:'In grace',late:'Past due',soon:'In 3 days'};
+const tb = document.getElementById('try-rows'), out = document.getElementById('try-out'), stats = document.getElementById('try-stats');
+const render = () => {
+tb.innerHTML = rows.map((r, i) => `<tr><td>${r.who}</td><td class="mono">${r.inst}</td><td>${r.due}</td><td class="r">${peso(r.amt + (r.pen && r.st !== 'paid' ? r.pen : 0))}${r.pen && r.st !== 'paid' ? `<br><small style="color:var(--muted)">incl. ${peso(r.pen)} late fee</small>` : ''}</td><td><span class="pill ${r.st}">${label[r.st]}</span></td><td>${r.st === 'paid' ? '' : `<button class="btn" type="button" data-pay="${i}">Record payment</button>`}</td></tr>`).join('');
+const open = rows.filter(r => r.st !== 'paid');
+const collected = rows.filter(r => r.st === 'paid').reduce((t, r) => t + r.amt + (r.pen || 0), 0);
+stats.innerHTML = `<div class="stat"><span>Collected</span><b>${peso(collected)}</b></div><div class="stat"><span>Still due</span><b>${peso(open.reduce((t, r) => t + r.amt + (r.pen || 0), 0))}</b></div><div class="stat"><span>Past due</span><b>${rows.filter(r => r.st === 'late').length}</b></div>`;
+};
+tb.addEventListener('click', e => {
+const b = e.target.closest('[data-pay]'); if (!b) return;
+const r = rows[+b.dataset.pay], total = r.amt + (r.pen || 0);
+r.st = 'paid'; render();
+out.innerHTML = `<div class="rcpt" style="box-shadow:none;justify-self:start">
+<div class="top"><b>Payment acknowledgment</b><span class="mono" style="color:var(--muted);font-size:12px">PF-SAMPLE-${++receiptNo}</span></div>
+<div class="big">${peso(total)}</div>
+<dl><dt>Borrower</dt><dd>${r.who}</dd><dt>Installment</dt><dd>${r.inst}</dd><dt>Due</dt><dd>${r.due}</dd><dt>Method</dt><dd>Cash</dd>${r.pen ? `<dt>Late fee</dt><dd>${peso(r.pen)}</dd>` : ''}</dl>
+<p class="note">Sample receipt. In Pondo the officer sends this picture to the borrower and taps "I sent this receipt".</p></div>`;
+});
+document.getElementById('try-rem').addEventListener('click', () => {
+const msgs = rows.filter(r => r.st !== 'paid' && r.st !== 'grace').map(r => {
+const subj = r.st === 'soon' ? 'Payment reminder' : r.st === 'today' ? 'Due today' : 'Overdue notice';
+const body = r.st === 'soon' ? 'Your next installment is due in 3 days po.' : r.st === 'today' ? 'Your installment is due today po.' : `Your installment is now ${r.late} days past due. Late charge under your agreement: ${peso(r.pen)}.`;
+return `<div class="mail"><small>To ${r.email}</small><b>${subj}: ${peso(r.amt)} due ${r.due}</b><span>Hi ${r.who.split(' ')[1]}, ${body}</span></div>`;
+});
+out.innerHTML = msgs.length ? `<p class="sub-note"><b style="color:var(--ink)">${msgs.length} reminder${msgs.length > 1 ? 's' : ''} would go out this morning.</b> Borrowers in their grace period and those already paid are skipped.</p>` + msgs.join('') : `<p class="sub-note">Everyone is paid. No reminders needed today.</p>`;
+});
+document.getElementById('try-reset').addEventListener('click', () => { rows = seed(); render(); out.innerHTML = '<p class="sub-note">Tap <b>Record payment</b> on any row to see the receipt Pondo makes.</p>'; });
+render();
+})();
+</script>
+<script>
+(function(){
+var slides=[].slice.call(document.querySelectorAll('[data-slide]'));if(!slides.length)return;
+var count=document.querySelector('.slide-count b'),total=document.querySelector('.slide-count');
+if(total)total.innerHTML='<b>01</b> / '+String(slides.length).padStart(2,'0');count=document.querySelector('.slide-count b');
+var nav=document.createElement('nav');nav.className='slide-dots';nav.setAttribute('aria-label','Jump to section');
+var dots=slides.map(function(s){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Go to '+s.dataset.slide);var t=document.createElement('span');t.textContent=s.dataset.slide;b.appendChild(t);b.addEventListener('click',function(){s.scrollIntoView({behavior:'smooth',block:'start'})});nav.appendChild(b);return b});
+document.body.appendChild(nav);
+var cur=-1;function set(i){cur=i;dots.forEach(function(d,j){d.classList.toggle('on',j===i)});if(count)count.textContent=String(i+1).padStart(2,'0')}
+function pick(){var mid=innerHeight*.4,best=0;slides.forEach(function(s,i){if(s.getBoundingClientRect().top<=mid)best=i});if(best!==cur)set(best)}
+var tick=false;addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;pick()})}},{passive:true});pick();
+document.addEventListener('keydown',function(e){if(e.altKey||e.ctrlKey||e.metaKey)return;var t=e.target.tagName;if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT'||e.target.isContentEditable)return;
+var n=(e.key==='ArrowDown'||e.key==='PageDown')?1:(e.key==='ArrowUp'||e.key==='PageUp')?-1:0;if(!n||innerWidth<900)return;
+var to=Math.max(0,Math.min(slides.length-1,cur+n));if(to===cur)return;e.preventDefault();slides[to].scrollIntoView({behavior:'smooth',block:'start'})});
+})();
+</script>
+</body></html>
