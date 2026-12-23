@@ -81,11 +81,27 @@
   const snapDoc = (id, data) => ({id, exists: data !== undefined && data !== null, data: () => (data == null ? undefined : JSON.parse(JSON.stringify(data))), metadata: {fromCache: false, hasPendingWrites: false}});
   const err = (code, message) => ({code, message});
   const wrapErr = e => { const m = (e && e.message) || String(e); return /row-level security|permission|42501/i.test(m) ? err("invalid_argument", "Not allowed for your account.") : /fetch|network|Failed/i.test(m) ? err("unavailable", m) : err("unavailable", m); };
-  let chanN = 0;
-  function listen(filter, onChange) {
-    const ch = sb.channel("pf-" + (++chanN)).on("postgres_changes", {event: "*", schema: "public", table: "docs", filter}, () => onChange()).subscribe();
-    return () => sb.removeChannel(ch);
+  let chanN = 0, hidden = document.hidden;
+  const wakers = new Set();
+  document.addEventListener("visibilitychange", () => { hidden = document.hidden; if (!hidden) wakers.forEach(f => f()); });
+  /* Keeps a view current with as few database reads as possible:
+     - applies the changed row from the live update itself (apply returns false when it can't, then one full re-read)
+     - re-reads on a 60 s timer only while the live connection is down
+     - while the app is in the background, defers re-reads until it is opened again */
+  function watch(filter, pull, apply) {
+    let live = false, wasLive = false, dirty = false, t = 0;
+    const soon = () => { clearTimeout(t); t = setTimeout(() => { dirty = false; pull(); }, 250); };
+    const refresh = () => { if (hidden) dirty = true; else soon(); };
+    const ch = sb.channel("pf-" + (++chanN))
+      .on("postgres_changes", {event: "*", schema: "public", table: "docs", filter}, p => { if (!apply(p)) refresh(); })
+      .subscribe(st => { const up = st === "SUBSCRIBED"; if (up && wasLive && !live) refresh(); live = up; if (up) wasLive = true; });
+    const wake = () => { if (dirty || !live) soon(); };
+    wakers.add(wake);
+    const poll = setInterval(() => { if (!live && !hidden) pull(); }, 60000);
+    pull();
+    return () => { clearTimeout(t); clearInterval(poll); wakers.delete(wake); sb.removeChannel(ch); };
   }
+  const rowOf = p => (p && p.eventType === "DELETE" ? p.old : p && p.new) || null;
   function docRef(path) {
     const {coll, id} = splitPath(path);
     const ref = {
@@ -101,7 +117,13 @@
       onSnapshot(next, onErr) {
         let alive = true;
         const pull = () => ref.get().then(s => alive && next(s), e => alive && onErr && onErr(e));
-        pull(); const stop = listen("path=eq." + path, pull);
+        const apply = p => {
+          const r = rowOf(p); if (!r || p.errors) return false;
+          if (p.eventType === "DELETE") { next(snapDoc(id, null)); return true; }
+          if (!("data" in r)) return false;
+          next(snapDoc(id, r.data)); return true;
+        };
+        const stop = watch("path=eq." + path, pull, (p) => alive && apply(p));
         return () => { alive = false; stop(); };
       },
       collection: sub => collRef(path + "/" + sub)
@@ -118,7 +140,9 @@
       async add(d) { const r = q.doc(); await r.set(d); return r; },
       async get() {
         const {data, error} = await sb.from("docs").select("id,data").eq("coll", coll).limit(5000); if (error) throw wrapErr(error);
-        let rows = (data || []).map(r => ({id: r.id, d: r.data}));
+        return q.shape((data || []).map(r => ({id: r.id, d: r.data})));
+      },
+      shape(rows) {
         const cmp = {"==": (a, b) => a === b, "<": (a, b) => a < b, "<=": (a, b) => a <= b, ">": (a, b) => a > b, ">=": (a, b) => a >= b, "!=": (a, b) => a !== b};
         for (const [f, op, v] of opts.where || []) rows = rows.filter(r => (cmp[op] || cmp["=="])((r.d || {})[f], v));
         if (opts.order) { const [f, dir] = opts.order, s = dir === "desc" ? -1 : 1; rows.sort((a, b) => ((a.d || {})[f] > (b.d || {})[f] ? 1 : (a.d || {})[f] < (b.d || {})[f] ? -1 : 0) * s); }
@@ -127,12 +151,21 @@
         return {docs, size: docs.length, empty: !docs.length, metadata: {fromCache: false, hasPendingWrites: false}, docChanges: () => []};
       },
       onSnapshot(next, onErr) {
-        let alive = true, t = 0;
-        const pull = () => q.get().then(s => alive && next(s), e => alive && onErr && onErr(e));
-        const soon = () => { clearTimeout(t); t = setTimeout(pull, 250); };
-        pull(); const stop = listen("coll=eq." + coll, soon);
-        const poll = setInterval(pull, 60000); // safety net if realtime drops
-        return () => { alive = false; stop(); clearInterval(poll); };
+        let alive = true, cache = null; // id -> data, as last read in full
+        const pull = () => sb.from("docs").select("id,data").eq("coll", coll).limit(5000).then(({data, error}) => {
+          if (!alive) return; if (error) return onErr && onErr(wrapErr(error));
+          cache = new Map((data || []).map(r => [r.id, r.data])); next(q.shape([...cache].map(([id, d]) => ({id, d}))));
+        }, e => alive && onErr && onErr(wrapErr(e)));
+        const apply = p => {
+          const r = rowOf(p); if (!cache || !r || p.errors || !r.path) return false;
+          const rid = r.id || splitPath(r.path).id;
+          if (p.eventType === "DELETE") cache.delete(rid);
+          else if ("data" in r) cache.set(rid, r.data);
+          else return false;
+          next(q.shape([...cache].map(([id, d]) => ({id, d})))); return true;
+        };
+        const stop = watch("coll=eq." + coll, pull, p => alive && apply(p));
+        return () => { alive = false; stop(); };
       }
     };
     return q;
